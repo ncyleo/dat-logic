@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2024 DSE DAT 試卷二丁 第 12 題 (c)　兩枚下降沿 J-K 觸發器</title>
+<style>
+  :root {
+    --paper: #f4f0e6;
+    --paper-2: #ece7da;
+    --ink: #1a1d22;
+    --muted: #5a616a;
+    --dim: #7a8290;
+    --line: #2a3038;
+    --panel: #fffdf7;
+    --panel-edge: #c9c2b0;
+    --navy: #16325c;
+    --navy-2: #1e4a7a;
+    --gold: #c88a10;
+    --gold-soft: #f8e6b8;
+    --amber: #e06a00;
+    --clk: #163a70;
+    --clk-hi: #1d4e96;
+    --q1: #b01050;
+    --q1-soft: #f8d5e2;
+    --q2: #0b6b4a;
+    --q2-soft: #ccefe2;
+    --low: #8a9098;
+    --grid: #d8d3c6;
+    --hi-chip: #0d7a3f;
+    --lo-chip: #5c6570;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #2a2e33;
+    color: var(--ink);
+    font-family: "Noto Sans CJK HK", "Noto Sans CJK TC", "Noto Sans CJK",
+      "Microsoft JhengHei", "PingFang TC", "Source Han Sans HK",
+      "Source Han Sans TC", sans-serif;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 10px 16px;
+  }
+  body.video {
+    background: #f4f0e6;
+    padding: 0;
+    gap: 0;
+    min-height: 1080px;
+    justify-content: flex-start;
+  }
+  #stage {
+    width: 1920px;
+    height: 1080px;
+    background: var(--paper);
+    position: relative;
+    flex: none;
+    box-shadow: 0 8px 28px rgba(0,0,0,.28);
+  }
+  body:not(.video) #stage {
+    transform-origin: top center;
+  }
+  body.video #stage { box-shadow: none; }
+  header {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px;
+    background: var(--navy);
+    color: #f4f0e6;
+  }
+  header .left { font-size: 22px; font-weight: 700; letter-spacing: .06em; opacity: .9; }
+  header h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: .04em; text-align: center; }
+  header .right { font-size: 22px; font-weight: 700; color: #f0d48a; }
+  .main {
+    display: grid;
+    grid-template-columns: 1120px 760px;
+    gap: 16px;
+    padding: 16px 24px 0;
+    height: 456px;
+  }
+  .circuit-wrap, .side {
+    background: var(--panel);
+    border: 1.5px solid var(--panel-edge);
+    border-radius: 10px;
+    height: 440px;
+    position: relative;
+  }
+  .circuit-wrap { padding: 0; }
+  svg.circuit { width: 100%; height: 100%; display: block; }
+  .side { display: flex; flex-direction: column; padding: 12px 16px 10px; }
+  .side h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: var(--navy);
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  table.jk {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 20px;
+    text-align: center;
+  }
+  table.jk th, table.jk td {
+    border: 1.5px solid #c5c0b2;
+    padding: 3px 4px;
+    height: 32px;
+  }
+  table.jk th { background: #eef2f6; color: var(--navy); font-weight: 700; }
+  table.jk tr.hl td { background: var(--gold-soft); font-weight: 700; }
+  table.jk tr.hl-left td.mark-l,
+  table.jk tr.hl-right td.mark-r { box-shadow: inset 0 0 0 2px var(--amber); }
+  .rules-note {
+    margin-top: 6px;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .rules-note .row { margin: 3px 0; }
+  .rules-note .tag {
+    display: inline-block;
+    min-width: 2.2em;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  #action {
+    margin-top: 8px;
+    flex: 1;
+    background: #fff;
+    border: 1.5px solid var(--panel-edge);
+    border-radius: 8px;
+    padding: 8px 12px;
+    min-height: 128px;
+  }
+  #action.hot { background: var(--gold-soft); border-color: var(--gold); }
+  #action .ttl { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  #action .body { font-size: 19px; line-height: 1.4; }
+  #action .body .chg { font-weight: 700; }
+  .timing-wrap {
+    margin: 12px 24px 0;
+    height: 396px;
+    background: var(--panel);
+    border: 1.5px solid var(--panel-edge);
+    border-radius: 10px;
+    position: relative;
+  }
+  svg.timing { width: 100%; height: 100%; display: block; }
+  #caption {
+    margin: 8px 24px 0;
+    height: 116px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--ink);
+    padding: 0 24px;
+  }
+  #caption .inner {
+    max-width: 1760px;
+    font-size: 26px;
+    line-height: 1.45;
+    text-align: center;
+  }
+  #caption strong { color: var(--navy); font-weight: 800; }
+  #progress {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 6px;
+    background: #d5d0c4;
+  }
+  #progress > i {
+    display: block; height: 100%; width: 0;
+    background: var(--navy);
+  }
+  .obar {
+    position: relative;
+    display: inline-block;
+    padding-top: .18em;
+    line-height: 1;
+  }
+  .obar::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    top: 0;
+    border-top: 2.5px solid currentColor;
+    pointer-events: none;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.15;
+    margin: 0 .15em;
+  }
+  .frac .num {
+    border-bottom: 2.5px solid currentColor;
+    padding: 0 .28em .04em;
+    min-width: 1.2em;
+    text-align: center;
+  }
+  .frac .den { padding: .04em .28em 0; }
+  sub { font-size: .65em; }
+  .c-q1 { color: var(--q1); font-weight: 700; }
+  .c-q2 { color: var(--q2); font-weight: 700; }
+  .c-clk { color: var(--clk); font-weight: 700; }
+  .c-gold { color: var(--amber); font-weight: 700; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+  }
+  body.video .controls { display: none; }
+  button {
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    border: 1.5px solid #9aa3ad;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--navy); color: var(--navy); }
+  button.primary { background: var(--navy); color: #f4f0e6; border-color: var(--navy); }
+  button.primary:hover { background: var(--navy-2); }
+  button:disabled { opacity: .4; cursor: default; }
+  label.spd { color: #ddd; display: flex; align-items: center; gap: 8px; font-size: 16px; }
+  input[type=range] { accent-color: #f0d48a; width: 120px; }
+  .step-ind { color: #ddd; font-size: 16px; min-width: 8em; text-align: center; }
+  /* formula block in side panel for part ii */
+  #formula {
+    display: none;
+    font-size: 22px;
+    line-height: 1.55;
+    padding: 4px 4px 0;
+  }
+  #formula.show { display: block; }
+  #formula .line { margin: 6px 0; }
+  #formula .lab { font-weight: 700; color: var(--navy); }
+  svg text { font-family: inherit; }
+  .hint { position: absolute; left: 18px; top: 8px; font-size: 16px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div class="left">設計與應用科技</div>
+    <h1>2024 DSE DAT 試卷二丁　第 12 題 (c)</h1>
+    <div class="right">兩枚下降沿 J-K 觸發器</div>
+  </header>
+  <div class="main">
+    <div class="circuit-wrap">
+      <svg class="circuit" id="circuit" viewBox="0 0 1120 440" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <aside class="side">
+      <div id="rules-block">
+        <h2>J-K 觸發器過渡規則</h2>
+        <table class="jk" id="jkTable">
+          <thead>
+            <tr><th>J</th><th>K</th><th>下一態 Q<sup>+</sup></th><th>動作</th></tr>
+          </thead>
+          <tbody>
+            <tr data-jk="00"><td>0</td><td>0</td><td>Q</td><td>保持</td></tr>
+            <tr data-jk="01"><td>0</td><td>1</td><td>0</td><td>重設</td></tr>
+            <tr data-jk="10"><td>1</td><td>0</td><td>1</td><td>設定</td></tr>
+            <tr data-jk="11"><td>1</td><td>1</td><td><span class="obar">Q</span></td><td>反轉</td></tr>
+          </tbody>
+        </table>
+        <div class="rules-note" id="rulesNote"></div>
+      </div>
+      <div id="formula"></div>
+      <div id="action">
+        <div class="ttl" id="actTitle">初始狀態</div>
+        <div class="body" id="actBody"></div>
+      </div>
+    </aside>
+  </div>
+  <div class="timing-wrap">
+    <div class="hint" id="timeHint"></div>
+    <svg class="timing" id="timing" viewBox="0 0 1872 396" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <div id="caption"></div>
+  <div id="progress"><i id="progBar"></i></div>
+</div>
+<div class="controls" id="controls">
+  <button type="button" id="btnReset">重設</button>
+  <button type="button" id="btnPrev">上一步</button>
+  <button type="button" id="btnPlay" class="primary">播放</button>
+  <button type="button" id="btnPause">暫停</button>
+  <button type="button" id="btnNext">下一步</button>
+  <label class="spd">速度 <input type="range" id="spd" min="0.5" max="2" step="0.25" value="1"> <span id="spdVal">1×</span></label>
+  <div class="step-ind" id="stepInd"></div>
+</div>
+<script>
+(function () {
+  const VIDEO = new URLSearchParams(location.search).has("video");
+  if (VIDEO) document.body.classList.add("video");
+
+  const DURATION = 60; // seconds
+  // Match the official grid: start low, equal high/low widths, 8 highs numbered 1–8,
+  // right border at the end of high 8 (no low tail after pulse 8).
+  const LEAD = 1, HIGH = 1, LOW = 1, NP = 8;
+  const CYCLE = HIGH + LOW; // 2
+  // falling edge n (1-based) at: LEAD + (n-1)*CYCLE + HIGH
+  // n=1: 2; n=8: 1+7*2+1=16. Diagram ends there.
+  const FALLS = [2, 4, 6, 8, 10, 12, 14, 16];
+  const TMAXU = FALLS[7];
+  const STATES = [
+    [0, 0],
+    [1, 0], [0, 1], [0, 0],
+    [1, 0], [0, 1], [0, 0],
+    [1, 0], [0, 1]
+  ];
+
+  function clkAt(t) {
+    // Low lead, then square wave. At the right border (end of high 8) stay high.
+    if (t < LEAD) return 0;
+    if (t >= FALLS[7] - 1e-9) return 1;
+    const u = t - LEAD;
+    const cyc = Math.floor(u / CYCLE + 1e-12);
+    if (cyc >= NP) return 1;
+    const r = u - cyc * CYCLE;
+    return r < HIGH ? 1 : 0;
+  }
+  function fallIndex(t) {
+    let i = 0;
+    for (let k = 0; k < FALLS.length; k++) {
+      if (t + 1e-9 >= FALLS[k]) i = k + 1;
+    }
+    return i;
+  }
+  function stateAt(t) { return STATES[fallIndex(t)]; }
+  function inputsOf(q1, q2) {
+    return { lJ: 1 - q2, lK: 1 - q2, rJ: q1, rK: 1 - q1 };
+  }
+  function jkAct(j, k) {
+    if (j === 0 && k === 0) return "保持";
+    if (j === 0 && k === 1) return "重設";
+    if (j === 1 && k === 0) return "設定";
+    return "反轉";
+  }
+
+  /* ---- timeline ---- */
+  const EDGE_DUR = 4.2;
+  const T0_EDGES = 12.0;
+  const T_PART2 = T0_EDGES + 8 * EDGE_DUR; // 45.6
+  // 45.6 + 14.4 = 60
+  const TIMES = {
+    labels: 1.6,
+    rules: 5.4,
+    timing: 9.4,
+    edges: T0_EDGES,
+    part2: T_PART2
+  };
+
+  function edgeLocal(t) {
+    if (t < T0_EDGES) return null;
+    if (t >= T_PART2) return { n: 8, u: 1, done: true };
+    const x = t - T0_EDGES;
+    const n = Math.min(8, Math.floor(x / EDGE_DUR) + 1);
+    const u = (x - (n - 1) * EDGE_DUR) / EDGE_DUR;
+    return { n, u, done: false };
+  }
+  function cursorUnit(t) {
+    if (t < TIMES.timing) return 0;
+    if (t < T0_EDGES) {
+      const p = (t - TIMES.timing) / (T0_EDGES - TIMES.timing);
+      return 0.15 * ease(p); // peek at start
+    }
+    const el = edgeLocal(t);
+    if (!el) return 0;
+    const prev = el.n === 1 ? 0 : FALLS[el.n - 2];
+    const cur = FALLS[el.n - 1];
+    const u = el.done ? 1 : el.u;
+    // 0-0.34 travel, 0.34-1 parked at falling edge, after last continue to TMAX
+    if (el.done || t >= T_PART2) return TMAXU;
+    if (u < 0.34) {
+      const p = u / 0.34;
+      return prev + (cur - prev) * ease(p);
+    }
+    if (u < 0.92) return cur;
+    // after last edge, linger then (for n=8 near end of slot) stay
+    return cur;
+  }
+  function updateApplied(t) {
+    // Q updates when analysis is done (u >= 0.70).
+    // The 8th falling edge is the right border of the given grid, so the
+    // drawn waveform stays at the state after edge 7: Q1 high, Q2 low.
+    if (t < T0_EDGES) return 0;
+    const el = edgeLocal(t);
+    if (!el) return 0;
+    let applied = el.done ? 8 : (el.n - 1) + (el.u >= 0.70 ? 1 : 0);
+    return Math.min(applied, 7);
+  }
+  function stateForDraw(t) {
+    const a = updateApplied(t);
+    return STATES[a];
+  }
+  function ease(p) {
+    p = Math.max(0, Math.min(1, p));
+    return p * p * (3 - 2 * p);
+  }
+
+  /* ---- captions / side text ---- */
+  const EDGE_CAP = [
+    {
+      title: "第 1 個下降沿",
+      body: "左邊 J＝K＝<span class='obar'>Q<sub>2</sub></span>＝1，動作：<span class='chg'>反轉</span>，Q<sub>1</sub>：0 → 1。<br>右邊 J＝Q<sub>1</sub>＝0、K＝<span class='obar'>Q<sub>1</sub></span>＝1，動作：<span class='chg'>重設</span>，Q<sub>2</sub>：0 → 0。",
+      cap: "第 1 個下降沿：Q<sub>2</sub> 為 0，左邊 J＝K＝1，<strong>反轉</strong>，Q<sub>1</sub> 由 0 變 1。右邊 J＝0、K＝1，<strong>重設</strong>，Q<sub>2</sub> 保持 0。狀態變成 <strong>10</strong>。"
+    },
+    {
+      title: "第 2 個下降沿",
+      body: "左邊 J＝K＝1，動作：<span class='chg'>反轉</span>，Q<sub>1</sub>：1 → 0。<br>右邊 J＝1、K＝0，動作：<span class='chg'>設定</span>，Q<sub>2</sub>：0 → 1。",
+      cap: "第 2 個下降沿：左邊再<strong>反轉</strong>，Q<sub>1</sub> 回到 0。右邊用沿前嘅 Q<sub>1</sub>＝1 做<strong>設定</strong>，Q<sub>2</sub> 變 1。狀態變成 <strong>01</strong>。兩枚喺同一個下降沿一齊取樣。"
+    },
+    {
+      title: "第 3 個下降沿",
+      body: "左邊 J＝K＝<span class='obar'>Q<sub>2</sub></span>＝0，動作：<span class='chg'>保持</span>，Q<sub>1</sub>：0 → 0。<br>右邊 J＝0、K＝1，動作：<span class='chg'>重設</span>，Q<sub>2</sub>：1 → 0。",
+      cap: "第 3 個下降沿：而家 Q<sub>2</sub>＝1，左邊 J＝K＝0，<strong>保持</strong> 0。右邊 <strong>重設</strong>，Q<sub>2</sub> 回到 0。狀態返回 <strong>00</strong>，之後每 3 個時鐘週期重複。"
+    },
+    {
+      title: "第 4 個下降沿",
+      body: "同第 1 個下降沿一樣：左邊反轉，右邊重設。<br>Q<sub>1</sub>：0 → 1，Q<sub>2</sub>：0 → 0。",
+      cap: "第 4 個下降沿：狀態由 00 再變 <strong>10</strong>，同第 1 個下降沿相同。波形開始顯示週期性。"
+    },
+    {
+      title: "第 5 個下降沿",
+      body: "同第 2 個下降沿一樣：左邊反轉，右邊設定。<br>Q<sub>1</sub>：1 → 0，Q<sub>2</sub>：0 → 1。",
+      cap: "第 5 個下降沿：狀態變成 <strong>01</strong>，同第 2 個下降沿相同。"
+    },
+    {
+      title: "第 6 個下降沿",
+      body: "同第 3 個下降沿一樣：左邊保持，右邊重設。<br>Q<sub>1</sub>：0 → 0，Q<sub>2</sub>：1 → 0。",
+      cap: "第 6 個下降沿：狀態再返回 <strong>00</strong>。Q<sub>1</sub>、Q<sub>2</sub> 都以 3 個時鐘週期為一個循環。"
+    },
+    {
+      title: "第 7 個下降沿",
+      body: "同第 1 個下降沿一樣：左邊反轉，右邊重設。<br>Q<sub>1</sub>：0 → 1，Q<sub>2</sub>：0 → 0。",
+      cap: "第 7 個下降沿：狀態變成 <strong>10</strong>。Q<sub>1</sub> 再次升為高電平。"
+    },
+    {
+      title: "第 8 個下降沿",
+      body: "第 8 個下降沿就係時序圖右邊框。<br>框內完成圖停喺沿前：Q<sub>1</sub> 維持高電平，Q<sub>2</sub> 維持低電平。",
+      cap: "第 8 個下降沿喺時序圖右邊框。評卷完成圖到呢度為止，框內 Q<sub>1</sub> 仍然係高、Q<sub>2</sub> 仍然係低。"
+    }
+  ];
+
+  /* ---- SVG helpers ---- */
+  const NS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, parent, text) {
+    const n = document.createElementNS(NS, name);
+    if (attrs) for (const k in attrs) {
+      if (attrs[k] !== null && attrs[k] !== undefined) n.setAttribute(k, attrs[k]);
+    }
+    if (text != null) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function wireColor(v, hi, lo) {
+    return v ? (hi || "#1d4e96") : (lo || "#8a9098");
+  }
+
+  /* ---- circuit ---- */
+  const circ = document.getElementById("circuit");
+
+  function drawOverline(parent, x, y, anchor, text, fontSize, fill, weight) {
+    // draw text and a vinculum over the whole string
+    const t = el("text", {
+      x, y, fill, "font-size": fontSize, "font-weight": weight || 700,
+      "text-anchor": anchor || "start", "dominant-baseline": "middle"
+    }, parent, text);
+    // measure later? In SVG we approximate width
+    return t;
+  }
+
+  function boxedFF(g, x, y, w, h, title) {
+    el("rect", { x, y, width: w, height: h, fill: "#fff", stroke: "#1a1d22", "stroke-width": 2.6, rx: 2 }, g);
+  }
+
+  function chip(g, x, y, val, color) {
+    const on = !!val;
+    const w = 36, h = 28;
+    el("rect", {
+      x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 5,
+      fill: on ? color : "#fff",
+      stroke: on ? color : "#6a727c",
+      "stroke-width": 2
+    }, g);
+    el("text", {
+      x, y: y + 1, "text-anchor": "middle", "dominant-baseline": "middle",
+      "font-size": 20, "font-weight": 800,
+      fill: on ? "#fff" : "#5c6570"
+    }, g, on ? "1" : "0");
+  }
+
+  function inverter(g, x, y, color) {
+    // right-pointing triangle + bubble. Input at (x, y), output at (x+44, y)
+    const pts = `${x},${y - 16} ${x + 30},${y} ${x},${y + 16}`;
+    el("polygon", { points: pts, fill: "#fff", stroke: color, "stroke-width": 2.4 }, g);
+    el("circle", { cx: x + 36, cy: y, r: 6, fill: "#fff", stroke: color, "stroke-width": 2.4 }, g);
+  }
+
+  function renderCircuit(t) {
+    clear(circ);
+    const a = updateApplied(t);
+    const [q1, q2] = STATES[a];
+    const inp = inputsOf(q1, q2);
+    const clkT = cursorUnit(t);
+    const clk = t >= TIMES.timing ? clkAt(clkT) : 0;
+
+    const showLabels = t >= TIMES.labels - 0.2;
+    const labA = Math.max(0, Math.min(1, (t - TIMES.labels + 0.2) / 0.7));
+
+    const cQ1 = wireColor(q1, "#b01050", "#8a9098");
+    const cQ2 = wireColor(q2, "#0b6b4a", "#8a9098");
+    const cQ2b = wireColor(1 - q2, "#0b6b4a", "#8a9098");
+    const cQ1b = wireColor(1 - q1, "#b01050", "#8a9098");
+    const cClk = wireColor(clk, "#163a70", "#8a9098");
+    const cLJ = cQ2b, cRJ = cQ1, cRK = cQ1b;
+
+    const Lx = 300, Ly = 128, Lw = 200, Lh = 246;
+    const Rx = 770, Ry = 128, Rw = 200, Rh = 246;
+    const yJ = Ly + 40, yCK = Ly + 123, yK = Ly + 206;
+    const Lq = Lx + Lw, Rq = Rx + Rw;
+
+    const tieX = 258;
+    const topY = 22;
+    const fbX = Rq + 86;
+    const q1tap = Lq + 86;
+    const q2stub = Rq + 30;
+    const notX = Lq + 168;
+    const clkInX = 40;
+    const clkJun = 214;
+    const underY = 386;
+    const rClkX = Rx - 28;
+
+    const g = el("g", {}, circ);
+    el("text", { x: 18, y: 26, "font-size": 20, "font-weight": 700, fill: "#16325c" }, g, "時序電路");
+
+    // Feedback: right Q-bar → right → up → along the very top → down the left J=K tie
+    el("path", {
+      d: `M ${Rq} ${yK} H ${fbX} V ${topY} H ${tieX} V ${yK} H ${Lx}`,
+      fill: "none", stroke: cQ2b, "stroke-width": 3.2,
+      "stroke-linejoin": "round", "stroke-linecap": "round"
+    }, g);
+    el("line", { x1: tieX, y1: yJ, x2: Lx, y2: yJ, stroke: cLJ, "stroke-width": 3.2, "stroke-linecap": "round" }, g);
+    for (const [dx, dy] of [[tieX, topY], [tieX, yJ], [tieX, yK], [Rq, yK], [fbX, topY]]) {
+      el("circle", { cx: dx, cy: dy, r: 5, fill: cQ2b }, g);
+    }
+
+    // Clock: left input, split, down and across to the right CK
+    el("path", {
+      d: `M ${clkInX} ${yCK} H ${Lx - 16}
+          M ${clkJun} ${yCK} V ${underY} H ${rClkX} V ${yCK}`,
+      fill: "none", stroke: cClk, "stroke-width": 3.2,
+      "stroke-linecap": "round", "stroke-linejoin": "round"
+    }, g);
+    el("circle", { cx: clkJun, cy: yCK, r: 5, fill: cClk }, g);
+    el("text", { x: clkInX, y: yCK - 18, "font-size": 22, "font-weight": 700, fill: "#163a70" }, g, "時鐘");
+    // bubbles
+    el("circle", { cx: Lx - 16, cy: yCK, r: 8, fill: "#fff", stroke: cClk, "stroke-width": 2.6 }, g);
+    el("line", { x1: Lx - 8, y1: yCK, x2: Lx, y2: yCK, stroke: cClk, "stroke-width": 3.2 }, g);
+    el("circle", { cx: Rx - 16, cy: yCK, r: 8, fill: "#fff", stroke: cClk, "stroke-width": 2.6 }, g);
+    el("line", { x1: rClkX, y1: yCK, x2: Rx - 24, y2: yCK, stroke: cClk, "stroke-width": 3.2 }, g);
+    el("line", { x1: Rx - 8, y1: yCK, x2: Rx, y2: yCK, stroke: cClk, "stroke-width": 3.2 }, g);
+
+    // Q1: left Q → right J, with tap up to the Q1 label (below the feedback)
+    el("line", { x1: Lq, y1: yJ, x2: Rx, y2: yJ, stroke: cQ1, "stroke-width": 3.2 }, g);
+    el("line", { x1: q1tap, y1: yJ, x2: q1tap, y2: 58, stroke: cQ1, "stroke-width": 3.2 }, g);
+    el("circle", { cx: q1tap, cy: yJ, r: 5, fill: cQ1 }, g);
+    el("text", { x: q1tap - 8, y: 50, "font-size": 26, "font-weight": 800, fill: "#b01050", "text-anchor": "end" }, g, "Q");
+    el("text", { x: q1tap - 6, y: 58, "font-size": 16, "font-weight": 800, fill: "#b01050" }, g, "1");
+    chip(g, q1tap + 26, 48, q1, "#b01050");
+
+    // NOT: drop from Q1 line, right-pointing inverter into right K
+    el("line", { x1: notX, y1: yJ, x2: notX, y2: yK, stroke: cQ1, "stroke-width": 3.2 }, g);
+    el("circle", { cx: notX, cy: yJ, r: 5, fill: cQ1 }, g);
+    inverter(g, notX, yK, cRK);
+    el("line", { x1: notX + 42, y1: yK, x2: Rx, y2: yK, stroke: cRK, "stroke-width": 3.2 }, g);
+
+    // Q2 stub: short right then up, well left of the feedback vertical
+    el("line", { x1: Rq, y1: yJ, x2: q2stub, y2: yJ, stroke: cQ2, "stroke-width": 3.2 }, g);
+    el("line", { x1: q2stub, y1: yJ, x2: q2stub, y2: 58, stroke: cQ2, "stroke-width": 3.2 }, g);
+    el("circle", { cx: q2stub, cy: yJ, r: 5, fill: cQ2 }, g);
+    el("text", { x: q2stub + 10, y: 50, "font-size": 26, "font-weight": 800, fill: "#0b6b4a" }, g, "Q");
+    el("text", { x: q2stub + 28, y: 58, "font-size": 16, "font-weight": 800, fill: "#0b6b4a" }, g, "2");
+    chip(g, q2stub + 56, 48, q2, "#0b6b4a");
+
+    // Left Q-bar stub only, not connected onward
+    el("line", { x1: Lq, y1: yK, x2: Lq + 50, y2: yK, stroke: "#8a9098", "stroke-width": 3.2, "stroke-linecap": "round" }, g);
+
+    // FF bodies on top of incoming wires
+    boxedFF(g, Lx, Ly, Lw, Lh);
+    boxedFF(g, Rx, Ry, Rw, Rh);
+
+    const pin = (x, y, s, anc, col) =>
+      el("text", { x, y, "font-size": 26, "font-weight": 700, fill: col || "#1a1d22",
+        "text-anchor": anc, "dominant-baseline": "middle" }, g, s);
+    pin(Lx + 22, yJ, "J", "start");
+    pin(Lx + 22, yCK, "CK", "start");
+    pin(Lx + 22, yK, "K", "start");
+    pin(Lq - 22, yJ, "Q", "end");
+    el("text", { x: Lq - 22, y: yK, "font-size": 26, "font-weight": 700, fill: "#1a1d22",
+      "text-anchor": "end", "dominant-baseline": "middle" }, g, "Q");
+    el("line", { x1: Lq - 42, y1: yK - 20, x2: Lq - 20, y2: yK - 20, stroke: "#1a1d22", "stroke-width": 2.4 }, g);
+
+    pin(Rx + 22, yJ, "J", "start");
+    pin(Rx + 22, yCK, "CK", "start");
+    pin(Rx + 22, yK, "K", "start");
+    pin(Rq - 22, yJ, "Q", "end");
+    el("text", { x: Rq - 22, y: yK, "font-size": 26, "font-weight": 700, fill: "#1a1d22",
+      "text-anchor": "end", "dominant-baseline": "middle" }, g, "Q");
+    el("line", { x1: Rq - 42, y1: yK - 20, x2: Rq - 20, y2: yK - 20, stroke: "#1a1d22", "stroke-width": 2.4 }, g);
+
+    // Live input chips — kept clear of boxes and labels
+    chip(g, tieX - 30, (yJ + yCK) / 2, inp.lJ, "#0b6b4a");
+    chip(g, Rx - 48, yJ - 26, inp.rJ, "#b01050");
+    chip(g, notX + 40, yK + 26, inp.rK, "#b01050");
+    chip(g, Rq + 28, yK + 26, 1 - q2, "#0b6b4a");
+
+    if (showLabels) {
+      const og = el("g", { opacity: labA }, g);
+      // falling-edge notes under bubbles
+      el("text", { x: Lx - 16, y: yCK + 32, "font-size": 15, "font-weight": 700, fill: "#e06a00", "text-anchor": "middle" }, og, "下降沿");
+      el("text", { x: Rx - 16, y: yCK + 32, "font-size": 15, "font-weight": 700, fill: "#e06a00", "text-anchor": "middle" }, og, "下降沿");
+
+      // Left J=K annotation — upper left, clear of the tie chip
+      el("rect", { x: 14, y: 40, width: 232, height: 36, rx: 6, fill: "#e8f6f0", stroke: "#0b6b4a", "stroke-width": 1.5 }, og);
+      el("text", { x: 24, y: 63, "font-size": 18, "font-weight": 700, fill: "#0b6b4a" }, og, "左：J ＝ K ＝ ");
+      el("text", { x: 164, y: 63, "font-size": 18, "font-weight": 700, fill: "#0b6b4a" }, og, "Q");
+      el("text", { x: 180, y: 70, "font-size": 13, "font-weight": 700, fill: "#0b6b4a" }, og, "2");
+      el("line", { x1: 164, y1: 48, x2: 196, y2: 48, stroke: "#0b6b4a", "stroke-width": 2.3 }, og);
+
+      // Right J — just below the Q1 wire, between the two FFs, left of the inverter drop
+      el("rect", { x: Lq + 8, y: yJ + 10, width: 118, height: 26, rx: 5, fill: "#f8d5e2", stroke: "#b01050", "stroke-width": 1.5 }, og);
+      el("text", { x: Lq + 67, y: yJ + 28, "font-size": 16, "font-weight": 700, fill: "#b01050", "text-anchor": "middle" }, og, "右 J ＝ Q₁");
+
+      // Right K — under the inverter, not covering it
+      el("rect", { x: Lq + 40, y: 406, width: 214, height: 28, rx: 6, fill: "#f8d5e2", stroke: "#b01050", "stroke-width": 1.5 }, og);
+      el("text", { x: Lq + 50, y: 425, "font-size": 16, "font-weight": 700, fill: "#b01050" }, og, "右 K ＝ ");
+      el("text", { x: Lq + 122, y: 425, "font-size": 16, "font-weight": 700, fill: "#b01050" }, og, "Q");
+      el("text", { x: Lq + 138, y: 431, "font-size": 11, "font-weight": 700, fill: "#b01050" }, og, "1");
+      el("line", { x1: Lq + 122, y1: 411, x2: Lq + 152, y2: 411, stroke: "#b01050", "stroke-width": 2.2 }, og);
+      el("text", { x: Lq + 156, y: 425, "font-size": 16, "font-weight": 700, fill: "#b01050" }, og, "（非門）");
+
+      el("rect", { x: 14, y: 406, width: 268, height: 28, rx: 6, fill: "#fff3e0", stroke: "#e06a00", "stroke-width": 1.5 }, og);
+      el("text", { x: 24, y: 425, "font-size": 16, "font-weight": 700, fill: "#e06a00" }, og, "兩枚 CK 同步　下降沿觸發");
+    }
+  }
+
+  /* ---- timing diagram ---- */
+  const tim = document.getElementById("timing");
+  const X0 = 150, X1 = 1810;
+  function tx(u) { return X0 + (u / TMAXU) * (X1 - X0); }
+
+  function digitalPath(tFrom, tTo, levelFn, yLo, yHi) {
+    const ev = [tFrom];
+    for (let n = 1; n <= NP; n++) {
+      const rise = LEAD + (n - 1) * CYCLE;
+      const fall = rise + HIGH;
+      // Strictly inside (tFrom, tTo): a transition sitting on the right border
+      // is the border itself and must not draw a drop after the last high.
+      if (rise > tFrom + 1e-9 && rise < tTo - 1e-9) ev.push(rise);
+      if (fall > tFrom + 1e-9 && fall < tTo - 1e-9) ev.push(fall);
+    }
+    ev.push(tTo);
+    ev.sort((a, b) => a - b);
+    const ts = [];
+    for (const t of ev) {
+      if (!ts.length || Math.abs(t - ts[ts.length - 1]) > 1e-9) ts.push(t);
+    }
+    const yv = (v) => (v ? yHi : yLo);
+    const segLevel = (a, b) => levelFn((a + b) / 2);
+    let level = segLevel(ts[0], ts.length > 1 ? ts[1] : ts[0]);
+    let d = `M ${tx(ts[0]).toFixed(2)} ${yv(level).toFixed(2)}`;
+    for (let i = 0; i < ts.length - 1; i++) {
+      const a = ts[i], b = ts[i + 1];
+      const lv = segLevel(a, b);
+      if (lv !== level) {
+        d += ` V ${yv(lv).toFixed(2)}`;
+        level = lv;
+      }
+      d += ` H ${tx(b).toFixed(2)}`;
+    }
+    return { d, level };
+  }
+
+  function qLevelFn(which, appliedMax, tCursor) {
+    return function (u) {
+      // state is STATES[k] after fall k, for u >= FALLS[k-1]
+      // but only up to appliedMax updates
+      let k = 0;
+      for (let i = 0; i < FALLS.length; i++) {
+        if (u + 1e-9 >= FALLS[i] && (i + 1) <= appliedMax) k = i + 1;
+      }
+      return STATES[k][which];
+    };
+  }
+
+  function dimBracket(g, xA, xB, y, label, color, up) {
+    const tick = up ? -8 : 10;
+    const ly = up ? y - 18 : y + 22;
+    el("line", { x1: xA, y1: y, x2: xA, y2: y + tick, stroke: color, "stroke-width": 2.2 }, g);
+    el("line", { x1: xB, y1: y, x2: xB, y2: y + tick, stroke: color, "stroke-width": 2.2 }, g);
+    el("line", { x1: xA, y1: y + tick, x2: xB, y2: y + tick, stroke: color, "stroke-width": 2.2 }, g);
+    el("text", {
+      x: (xA + xB) / 2, y: ly, "text-anchor": "middle", "dominant-baseline": "middle",
+      "font-size": 20, "font-weight": 700, fill: color
+    }, g, label);
+  }
+
+  function renderTiming(t) {
+    clear(tim);
+    const g = el("g", {}, tim);
+    const showWave = t >= TIMES.timing - 0.4;
+    const waveA = Math.max(0, Math.min(1, (t - (TIMES.timing - 0.4)) / 0.6));
+    const applied = t >= TIMES.timing ? updateApplied(t) : 0;
+    const curU = t >= TIMES.timing ? cursorUnit(t) : 0;
+    const showCursor = t >= T0_EDGES - 0.3 && t < T_PART2 + 0.2;
+    const showMeas = t >= T_PART2;
+
+    const rows = [
+      { name: "時鐘", col: "#163a70", yHi: 70, yLo: 122 },
+      { name: "Q1", col: "#b01050", yHi: 168, yLo: 220 },
+      { name: "Q2", col: "#0b6b4a", yHi: 266, yLo: 318 }
+    ];
+
+    // frame
+    el("line", { x1: X0, y1: 28, x2: X0, y2: 340, stroke: "#1a1d22", "stroke-width": 2 }, g);
+    el("line", { x1: X1, y1: 28, x2: X1, y2: 340, stroke: "#1a1d22", "stroke-width": 2 }, g);
+
+    // faint grid at falling edges
+    for (const f of FALLS) {
+      el("line", {
+        x1: tx(f), y1: 28, x2: tx(f), y2: 340,
+        stroke: "#d8d3c6", "stroke-width": 1, "stroke-dasharray": "4 5"
+      }, g);
+    }
+    // row separators
+    for (const y of [144, 242]) {
+      el("line", { x1: X0, y1: y, x2: X1, y2: y, stroke: "#e4dfd2", "stroke-width": 1 }, g);
+    }
+    // high reference dotted
+    for (const r of rows) {
+      el("line", { x1: X0, y1: r.yHi, x2: X1, y2: r.yHi, stroke: "#e4dfd2", "stroke-width": 1, "stroke-dasharray": "3 5" }, g);
+    }
+
+    // labels
+    const labelQ = (x, y, base, sub, col) => {
+      el("text", { x, y, "font-size": 26, "font-weight": 800, fill: col, "text-anchor": "end", "dominant-baseline": "middle" }, g, base);
+      if (sub) el("text", { x: x + 2, y: y + 10, "font-size": 16, "font-weight": 800, fill: col, "text-anchor": "start" }, g, sub);
+    };
+    el("text", { x: X0 - 18, y: (rows[0].yHi + rows[0].yLo) / 2, "font-size": 24, "font-weight": 800, fill: "#163a70", "text-anchor": "end", "dominant-baseline": "middle" }, g, "時鐘");
+    labelQ(X0 - 18, (rows[1].yHi + rows[1].yLo) / 2, "Q", "1", "#b01050");
+    labelQ(X0 - 18, (rows[2].yHi + rows[2].yLo) / 2, "Q", "2", "#0b6b4a");
+
+    if (showMeas) {
+      el("rect", { x: tx(FALLS[0]), y: 44, width: tx(FALLS[3])-tx(FALLS[0]), height: 296, fill: "#f3ead0", opacity: 0.7 }, g);
+    }
+
+    // falling-edge arrows when analyzing
+    const eloc = edgeLocal(t);
+    if (eloc && !eloc.done && eloc.u >= 0.28) {
+      const fx = tx(FALLS[eloc.n - 1]);
+      el("line", { x1: fx, y1: 22, x2: fx, y2: 340, stroke: "#e06a00", "stroke-width": 2.4 }, g);
+      el("polygon", { points: `${fx},36 ${fx - 8},20 ${fx + 8},20`, fill: "#e06a00" }, g);
+      el("polygon", { points: `${fx},340 ${fx - 8},326 ${fx + 8},326`, fill: "#e06a00" }, g);
+      const nearRight = eloc.n >= 7;
+      el("text", { x: nearRight ? fx - 10 : fx + 10, y: 22, "text-anchor": nearRight ? "end" : "start", "font-size": 16, "font-weight": 700, fill: "#e06a00" }, g, "下降沿 " + eloc.n);
+    }
+
+    if (showWave) {
+      const gg = el("g", { opacity: waveA }, g);
+      // clock always fully drawn (given in the question)
+      const clkFn = (u) => clkAt(u);
+      el("path", {
+        d: digitalPath(0, TMAXU, clkFn, rows[0].yLo, rows[0].yHi).d,
+        fill: "none", stroke: "#163a70", "stroke-width": 3.4, "stroke-linejoin": "miter", "stroke-linecap": "square"
+      }, gg);
+      // pulse numbers
+      for (let n = 1; n <= NP; n++) {
+        const mid = LEAD + (n - 1) * CYCLE + HIGH / 2;
+        el("text", {
+          x: tx(mid), y: (rows[0].yHi + rows[0].yLo) / 2 + 1,
+          "text-anchor": "middle", "dominant-baseline": "middle",
+          "font-size": 22, "font-weight": 800, fill: "#163a70"
+        }, gg, String(n));
+      }
+
+      // Q1 Q2 drawn only up to cursor (or full when part2 / after last apply)
+      const tDraw = showMeas ? TMAXU : Math.max(curU, 0);
+      const endQ = Math.max(tDraw, 0.02);
+      function qPath(which, yLo, yHi) {
+        const built = digitalPath(0, endQ, qLevelFn(which, applied, endQ), yLo, yHi);
+        let d = built.d;
+        // If the cursor is parked on a falling edge that has already updated,
+        // draw the vertical transition at that edge. Skip edge 8: it is the
+        // right border, and the given grid does not show the level after it.
+        for (let i = 0; i < FALLS.length; i++) {
+          if (Math.abs(endQ - FALLS[i]) < 1e-6 && (i + 1) <= applied) {
+            const after = STATES[i + 1][which];
+            if (after !== built.level) {
+              const y = after ? yHi : yLo;
+              d += ` V ${y.toFixed(2)}`;
+            }
+          }
+        }
+        return d;
+      }
+      el("path", {
+        d: qPath(0, rows[1].yLo, rows[1].yHi),
+        fill: "none", stroke: "#b01050", "stroke-width": 3.4, "stroke-linejoin": "miter", "stroke-linecap": "square"
+      }, gg);
+      el("path", {
+        d: qPath(1, rows[2].yLo, rows[2].yHi),
+        fill: "none", stroke: "#0b6b4a", "stroke-width": 3.4, "stroke-linejoin": "miter", "stroke-linecap": "square"
+      }, gg);
+    }
+
+    // cursor
+    if (showCursor && curU > 0 && !showMeas) {
+      const cx = tx(curU);
+      el("line", { x1: cx, y1: 22, x2: cx, y2: 340, stroke: "#c88a10", "stroke-width": 2, "stroke-dasharray": "5 4" }, g);
+    }
+
+    // measurements in part ii
+    if (showMeas) {
+      dimBracket(g, tx(FALLS[0]), tx(FALLS[1]), rows[1].yHi - 8, "脈衝寬度 ＝ 1 ms", "#b01050", true);
+      dimBracket(g, tx(FALLS[1]), tx(FALLS[2]), rows[2].yLo + 8, "脈衝寬度 ＝ 1 ms", "#0b6b4a", false);
+      dimBracket(g, tx(FALLS[0]), tx(FALLS[3]), 42, "輸出週期 ＝ 3 ms", "#16325c", true);
+    }
+  }
+
+  /* ---- side panel / caption ---- */
+  const rulesNote = document.getElementById("rulesNote");
+  const actTitle = document.getElementById("actTitle");
+  const actBody = document.getElementById("actBody");
+  const actionBox = document.getElementById("action");
+  const caption = document.getElementById("caption");
+  const formula = document.getElementById("formula");
+  const rulesBlock = document.getElementById("rules-block");
+  const timeHint = document.getElementById("timeHint");
+
+  rulesNote.innerHTML =
+    "<div class='row'><span class='tag c-q2'>左</span>J ＝ K ＝ <span class='obar'>Q<sub>2</sub></span>　→　Q<sub>2</sub>＝0 反轉；Q<sub>2</sub>＝1 保持</div>" +
+    "<div class='row'><span class='tag c-q1'>右</span>J ＝ Q<sub>1</sub>，K ＝ <span class='obar'>Q<sub>1</sub></span>　→　下一拍 Q<sub>2</sub> ＝ 而家 Q<sub>1</sub></div>";
+
+  formula.innerHTML =
+    "<div class='line'><span class='lab'>(ii)</span> 輸入時鐘頻率 ＝ 1 kHz</div>" +
+    "<div class='line'>時鐘週期　T<sub>clock</sub> ＝ <span class='frac'><span class='num'>1</span><span class='den'>f<sub>clock</sub></span></span> ＝ <span class='frac'><span class='num'>1</span><span class='den'>1000</span></span> ＝ 1 ms</div>" +
+    "<div class='line c-q1'>脈衝寬度 ＝ 1 × T<sub>clock</sub> ＝ 1 ms</div>" +
+    "<div class='line'>輸出週期　T<sub>out</sub> ＝ 3 × T<sub>clock</sub> ＝ 3 ms</div>" +
+    "<div class='line'>輸出頻率　f<sub>out</sub> ＝ <span class='frac'><span class='num'>1</span><span class='den'>T<sub>out</sub></span></span> ＝ <span class='frac'><span class='num'>1</span><span class='den'>3×10<sup>−3</sup></span></span> ＝ 333.3 Hz</div>";
+
+  function highlightJK(lCode, rCode) {
+    const rows = document.querySelectorAll("#jkTable tbody tr");
+    rows.forEach((tr) => {
+      tr.classList.remove("hl", "hl-left", "hl-right");
+      const jk = tr.getAttribute("data-jk");
+      if (lCode && jk === lCode) tr.classList.add("hl", "hl-left");
+      else if (rCode && jk === rCode) tr.classList.add("hl", "hl-right");
+      if (lCode && rCode && lCode === rCode && jk === lCode) tr.classList.add("hl");
+    });
+  }
+
+  function setCaption(html) {
+    caption.innerHTML = "<div class='inner'>" + html + "</div>";
+  }
+
+  function renderUI(t) {
+    const eloc = edgeLocal(t);
+    const applied = updateApplied(t);
+    const [q1, q2] = STATES[applied];
+    const showRules = t >= TIMES.rules - 0.15;
+    const showPart2 = t >= T_PART2;
+    rulesBlock.style.opacity = showPart2 ? "0" : (showRules ? "1" : "0.35");
+    rulesBlock.style.display = showPart2 ? "none" : "block";
+    formula.classList.toggle("show", showPart2);
+    actionBox.style.display = showPart2 ? "none" : "block";
+
+    if (t < TIMES.labels) {
+      actTitle.textContent = "觀察電路";
+      actBody.innerHTML = "主要由兩枚 J-K 觸發器組成。<br>先睇清楚接線，再跟住時鐘下降沿求 Q<sub>1</sub>、Q<sub>2</sub>。";
+      setCaption("上圖係 2024 DSE DAT 試卷二丁第 12 題 (c) 嘅時序電路。兩枚都係 <strong>J-K 觸發器</strong>，CK 入口有氣泡。");
+      highlightJK(null, null);
+      actionBox.classList.remove("hot");
+    } else if (t < TIMES.rules) {
+      actTitle.textContent = "接線重點";
+      actBody.innerHTML = "時鐘同時接到兩枚 CK，都係<strong>下降沿觸發</strong>。<br>左 J、K 綁埋接 <span class='obar'>Q<sub>2</sub></span>；右 J＝Q<sub>1</sub>，K＝<span class='obar'>Q<sub>1</sub></span>。";
+      setCaption("左邊 J 同 K 綁埋，接右邊觸發器嘅 <span class='obar'>Q<sub>2</sub></span>。右邊 J ＝ Q<sub>1</sub>；Q<sub>1</sub> 經一個<strong>非門</strong>接右邊 K，所以右邊 K ＝ <span class='obar'>Q<sub>1</sub></span>。左邊 <span class='obar'>Q</span> 只係短線，冇再接出。");
+      highlightJK(null, null);
+      actionBox.classList.remove("hot");
+    } else if (t < TIMES.timing) {
+      actTitle.textContent = "記住規則";
+      actBody.innerHTML = "00 保持　·　01 重設　·　10 設定　·　11 反轉<br>右觸發器 J 同 K 永遠互補，所以下一拍 Q<sub>2</sub> ＝ 而家 Q<sub>1</sub>。";
+      setCaption("J-K 規則：<strong>00 保持、01 重設、10 設定、11 反轉</strong>。左邊 J＝K＝<span class='obar'>Q<sub>2</sub></span>，所以 Q<sub>2</sub>＝0 時左邊反轉，Q<sub>2</sub>＝1 時左邊保持。");
+      highlightJK(null, null);
+      actionBox.classList.remove("hot");
+    } else if (t < T0_EDGES) {
+      actTitle.textContent = "初始值";
+      actBody.innerHTML = "題目假設所有輸出端初始值都係 0。<br>而家 Q<sub>1</sub> ＝ <strong>0</strong>，Q<sub>2</sub> ＝ <strong>0</strong>。準備跟住 8 個下降沿。";
+      setCaption("時鐘由低電平開始，高電平裡面標 1 至 8。將時序圖由左向右跟住游標畫。輸出只喺<strong>下降沿</strong>先更新，沿與沿之間保持。");
+      highlightJK(null, null);
+      actionBox.classList.remove("hot");
+    } else if (!showPart2) {
+      const n = eloc ? eloc.n : 8;
+      const u = eloc && !eloc.done ? eloc.u : 1;
+      const info = EDGE_CAP[n - 1];
+      const pre = STATES[n - 1];
+      const post = STATES[n];
+      const inp = inputsOf(pre[0], pre[1]);
+      const lCode = "" + inp.lJ + inp.lK;
+      const rCode = "" + inp.rJ + inp.rK;
+      if (u >= 0.30 && u < 0.70) {
+        highlightJK(lCode, rCode);
+        actionBox.classList.add("hot");
+        actTitle.textContent = info.title + "　取樣中";
+        actBody.innerHTML = "沿前狀態 (Q<sub>1</sub>, Q<sub>2</sub>) ＝ " + pre[0] + pre[1] + "。<br>" +
+          "左 J＝" + inp.lJ + "、K＝" + inp.lK + " → " + jkAct(inp.lJ, inp.lK) +
+          "　·　右 J＝" + inp.rJ + "、K＝" + inp.rK + " → " + jkAct(inp.rJ, inp.rK) + "。";
+        setCaption("到咗時鐘 " + n + " 嘅<strong>下降沿</strong>。兩枚同時用沿前嘅輸入決定下一態。左邊 " + jkAct(inp.lJ, inp.lK) + "，右邊 " + jkAct(inp.rJ, inp.rK) + "。");
+      } else if (u >= 0.70) {
+        highlightJK(lCode, rCode);
+        actionBox.classList.add("hot");
+        actTitle.textContent = (n === 8)
+          ? "第 8 個下降沿　右邊框"
+          : info.title + "　已更新　(" + post[0] + post[1] + ")";
+        actBody.innerHTML = info.body;
+        setCaption(info.cap);
+      } else {
+        highlightJK(null, null);
+        actionBox.classList.remove("hot");
+        actTitle.textContent = "前往第 " + n + " 個下降沿";
+        actBody.innerHTML = "而家 (Q<sub>1</sub>, Q<sub>2</sub>) ＝ <strong>" + pre[0] + pre[1] + "</strong>。沿與沿之間輸出保持不變。";
+        setCaption("游標跟住時鐘向右移動。輸出喺低／高電平期間都保持，直至下一個下降沿。");
+      }
+    } else {
+      highlightJK(null, null);
+      actionBox.classList.remove("hot");
+      setCaption("時鐘頻率 1 kHz，週期為 1 ms。<strong>脈衝寬度</strong>（每個高電平）等於 1 個時鐘週期，即 1 ms。波形每 3 個時鐘週期重複，<strong>輸出週期</strong>為 3 ms，頻率為 333.3 Hz。");
+    }
+
+    // time hint
+    if (t >= TIMES.timing && t < T_PART2) {
+      const [a, b] = STATES[applied];
+      timeHint.innerHTML = "(Q<sub>1</sub>, Q<sub>2</sub>) ＝ " + a + b;
+    } else if (t >= T_PART2) {
+      timeHint.textContent = "(ii) 脈衝寬度同頻率";
+    } else {
+      timeHint.textContent = "";
+    }
+
+    document.getElementById("progBar").style.width = (Math.min(1, t / DURATION) * 100) + "%";
+  }
+
+  /* ---- steps for next/prev ---- */
+  const STEPS = [
+    0,
+    TIMES.labels + 0.15,
+    TIMES.rules + 0.15,
+    TIMES.timing + 0.2,
+  ];
+  for (let n = 1; n <= 8; n++) {
+    STEPS.push(T0_EDGES + (n - 1) * EDGE_DUR + 0.36 * EDGE_DUR); // arrive / analyze
+    STEPS.push(T0_EDGES + (n - 1) * EDGE_DUR + 0.74 * EDGE_DUR); // updated
+  }
+  STEPS.push(T_PART2 + 0.15);
+  // unique + sorted
+  function nearestStep(t, dir) {
+    if (dir > 0) {
+      for (const s of STEPS) if (s > t + 0.12) return s;
+      return DURATION;
+    } else {
+      for (let i = STEPS.length - 1; i >= 0; i--) if (STEPS[i] < t - 0.12) return STEPS[i];
+      return 0;
+    }
+  }
+  function stepIndex(t) {
+    let i = 0;
+    for (let k = 0; k < STEPS.length; k++) if (t + 0.08 >= STEPS[k]) i = k;
+    return i;
+  }
+
+  /* ---- render + playback ---- */
+  let time = 0;
+  let playing = false;
+  let speed = 1;
+  let lastTs = null;
+
+  function render(t) {
+    time = Math.max(0, Math.min(DURATION, t));
+    renderCircuit(time);
+    renderTiming(time);
+    renderUI(time);
+    document.getElementById("stepInd").textContent =
+      "步驟 " + (stepIndex(time) + 1) + " / " + STEPS.length;
+    document.getElementById("btnPrev").disabled = time <= 0.01;
+    document.getElementById("btnNext").disabled = time >= DURATION - 0.01;
+  }
+
+  function tick(ts) {
+    if (!playing) { lastTs = null; return; }
+    if (lastTs == null) lastTs = ts;
+    const dt = Math.min(0.08, (ts - lastTs) / 1000) * speed;
+    lastTs = ts;
+    render(time + dt);
+    if (time >= DURATION) {
+      playing = false;
+      syncPlayBtn();
+      return;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function syncPlayBtn() {
+    document.getElementById("btnPlay").disabled = playing;
+    document.getElementById("btnPause").disabled = !playing;
+  }
+
+  function play() {
+    if (time >= DURATION - 0.01) render(0);
+    playing = true;
+    syncPlayBtn();
+    requestAnimationFrame(tick);
+  }
+  function pause() { playing = false; syncPlayBtn(); }
+
+  const ANIM = {
+    duration: DURATION,
+    setTime(t) { pause(); render(t); },
+    getTime() { return time; },
+    play, pause,
+    next() { pause(); render(nearestStep(time, +1)); },
+    prev() { pause(); render(nearestStep(time, -1)); },
+    reset() { pause(); render(0); },
+    setSpeed(s) { speed = s; }
+  };
+  window.ANIM = ANIM;
+
+  document.getElementById("btnPlay").onclick = play;
+  document.getElementById("btnPause").onclick = pause;
+  document.getElementById("btnNext").onclick = () => ANIM.next();
+  document.getElementById("btnPrev").onclick = () => ANIM.prev();
+  document.getElementById("btnReset").onclick = () => ANIM.reset();
+  const spd = document.getElementById("spd");
+  spd.oninput = () => {
+    speed = parseFloat(spd.value);
+    document.getElementById("spdVal").textContent = speed + "×";
+  };
+  document.addEventListener("keydown", (e) => {
+    if (e.target && (e.target.tagName === "INPUT")) return;
+    if (e.code === "Space") { e.preventDefault(); playing ? pause() : play(); }
+    if (e.key === "ArrowRight") ANIM.next();
+    if (e.key === "ArrowLeft") ANIM.prev();
+    if (e.key === "Home") ANIM.reset();
+  });
+
+  // scale stage to fit window (non-video)
+  function fit() {
+    if (VIDEO) return;
+    const stage = document.getElementById("stage");
+    const ctr = document.getElementById("controls");
+    const avW = Math.max(160, window.innerWidth - 20);
+    const avH = Math.max(160, window.innerHeight - (ctr.offsetHeight + 36));
+    const s = Math.min(avW / 1920, avH / 1080);
+    stage.style.transform = "scale(" + s + ")";
+    stage.style.marginBottom = ((s - 1) * 1080) + "px";
+  }
+  window.addEventListener("resize", fit);
+
+  function start() {
+    render(0);
+    fit();
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(start);
+  } else start();
+})();
+</script>
+</body>
+</html>
